@@ -26,10 +26,10 @@ TP Flight PHP : Bungalows de Nosy Be
 ### Niveau 1
 
 **Personne A (ETU004242) :**
-- [ ] R1 : Validation des dates (format AAAA-MM-JJ, arrivée pas dans le passé, départ > arrivée)
-- [ ] R3 : Contrôle de capacité (adultes + enfants/2 arrondi supérieur)
-- [ ] R4 : Durée maximale (30 nuits) et au moins un adulte
-- [ ] Route POST /devis (partie validation)
+- [x] R1 : Validation des dates (format AAAA-MM-JJ, arrivée pas dans le passé, départ > arrivée)
+- [x] R3 : Contrôle de capacité (adultes + enfants/2 arrondi supérieur)
+- [x] R4 : Durée maximale (30 nuits) et au moins un adulte
+- [x] Route POST /devis (partie validation)
 
 **Personne B (ETU004371) :**
 - [x] R2 : Condition de chevauchement (arrivée1 < départ2 ET arrivée2 < départ1)
@@ -55,10 +55,10 @@ TP Flight PHP : Bungalows de Nosy Be
 ### Niveau 3
 
 **Personne A (ETU004242) :**
-- [ ] R13 : Pénalité d'annulation
-- [ ] R14 : Haute saison (seuils doublés)
-- [ ] Route POST /annuler/@id
-- [ ] Table de décision
+- [x] R13 : Pénalité d'annulation
+- [x] R14 : Haute saison (seuils doublés)
+- [x] Route POST /annuler/@id
+- [x] Table de décision
 
 **Personne B (ETU004371) :**
 - [x] R15 : Transaction BEGIN IMMEDIATE
