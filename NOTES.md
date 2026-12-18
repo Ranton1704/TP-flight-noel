@@ -126,7 +126,9 @@ Avec `<=` au lieu de `<`, le premier cas serait refusé à tort.
 
 ### Q2. Arrivée le jour d'un départ (niveau 1)
 
-À compléter par B.
+Le jour du départ n'est pas une nuit : le client qui part le 14 libère le bungalow le matin, et un autre client peut arriver l'après-midi du même jour. Aucune nuit n'est partagée. Refuser cette arrivée laisserait le bungalow vide une nuit, donc un revenu perdu pour la gérante.
+
+Exemple de la vie réelle : dans un hôtel, un départ à 10h et une arrivée à 14h le même jour sont possibles. Dans les données : Rakoto part d'Ylang le 14 janvier, Rasoa y arrive le 14 janvier.
 
 ### Q3. « Non cumulable » (R10) et « non applicable » (R9) (niveau 2)
 
