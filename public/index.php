@@ -10,6 +10,7 @@ use Bungalows\Validation;
 use Bungalows\Disponibilite;
 use Bungalows\Tarif;
 use Bungalows\Devis;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -126,8 +127,39 @@ Flight::route('POST /devis', function () {
     }
 });
 
+Flight::route('POST /reserver', function () {
+    $db = Base::ouvrir();
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if (!$bungalow) {
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'erreur', 'texte' => 'Bungalow inconnu'],
+        ]);
+        return;
+    }
+
+    $resultat = Reservation::creer($db, $demande, $bungalow, $jour);
+
+    if ($resultat['succes']) {
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'ok', 'texte' => 'Réservation créée (ID ' . $resultat['id'] . ')'],
+        ]);
+    } else {
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'erreur', 'texte' => implode(', ', $resultat['erreurs'])],
+        ]);
+    }
+});
+
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
 //   POST /annuler/@id    annule une réservation
 
 Flight::start();
