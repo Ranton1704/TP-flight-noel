@@ -35,8 +35,8 @@ TP Flight PHP : Bungalows de Nosy Be
 - [x] R2 : Condition de chevauchement (arrivée1 < départ2 ET arrivée2 < départ1)
 - [x] R2 : Requête SQL de disponibilité (réservations CONFIRMEE)
 - [x] R2 : Prise en compte des fermetures
-- [ ] Intégration dans POST /devis
-- [ ] Jeux d'essai
+- [x] Intégration dans POST /devis
+- [x] Jeux d'essai
 
 ### Niveau 2
 
