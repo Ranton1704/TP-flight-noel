@@ -8,6 +8,8 @@ use Bungalows\Base;
 use Bungalows\Dates;
 use Bungalows\Validation;
 use Bungalows\Disponibilite;
+use Bungalows\Tarif;
+use Bungalows\Devis;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -83,11 +85,45 @@ Flight::route('POST /devis', function () {
         }
     }
 
-    page([
-        'saisie' => $demande,
-        'resultat' => empty($erreurs) ? null : ['erreurs' => $erreurs],
-        'message' => empty($erreurs) ? ['type' => 'ok', 'texte' => 'Demande acceptable'] : null,
-    ]);
+    // R7 : séjour minimal (seulement si pas d'erreur précédente)
+    if (empty($erreurs)) {
+        $nuits = Dates::nuits($demande['arrivee'], $demande['depart']);
+        $sejourMinimal = Tarif::sejourMinimal($nuits);
+        if (count($nuits) < $sejourMinimal) {
+            $erreurs[] = "Séjour trop court : {$sejourMinimal} nuit(s) minimum requise(s)";
+        }
+    }
+
+    // Si toujours pas d'erreur, calculer le devis (R5, R6, R8 à R12)
+    if (empty($erreurs)) {
+        $devis = Devis::calculer($db, $demande, $bungalow, $jour);
+
+        $lignes = [
+            ['Nombre de nuits', $devis['nuits']],
+            ['Sous-total', $devis['sous_total']],
+        ];
+        if ($devis['remise_montant'] > 0) {
+            $lignes[] = ["Remise {$devis['remise_type']} ({$devis['remise_pct']}%)", "-{$devis['remise_montant']}"];
+        }
+        $lignes[] = ['Net', $devis['net']];
+        $lignes[] = ['Taxe de séjour', $devis['taxe']];
+        $lignes[] = ['Total', $devis['total']];
+        $lignes[] = ['Acompte à verser', $devis['acompte']];
+
+        page([
+            'saisie' => $demande,
+            'resultat' => [
+                'lignes' => $lignes,
+                'detail' => $devis['detail'],
+                'reservable' => true,
+            ],
+        ]);
+    } else {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => $erreurs],
+        ]);
+    }
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :

@@ -89,11 +89,11 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 | N° | Exigence | Cas | Décision | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | R1 | `2027-2-5` (sans zéros) et 30 février 2027 | Refus : date invalide. Lecture stricte du format `AAAA-MM-JJ` | `curl` ; commit `à compléter` |
+| 2 | R2 | Ylang 16 → 18 janvier 2027 (arrivée le jour du départ de Rasoa) | Accepté. Condition `début1 < fin2` **et** `début2 < fin1`, avec `<` strict | Tableau des 4 cas sur 4 ; essai de l'énoncé |
+| 3 | R2 | Réservation annulée | Ne bloque plus : filtre sur le statut `CONFIRMEE` | Essai Ylang 13 → 15 janvier |
+| 4 | R3 | Vanille, 2 adultes + 5 enfants | 2 + ⌈5/2⌉ = 5 places pour 4 : refus. Arrondi supérieur sur les enfants | Essai de l'énoncé |
+| 5 | R6 | Vanille, vendredi 5 février 2027 | 216 000 Ar : calcul en entiers, pas de `float` | Essai de l'énoncé |
 
 ---
 
@@ -109,7 +109,20 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 ### Q1. Condition unique de chevauchement (niveau 1)
 
-À compléter par A.
+Deux séjours se chevauchent si l'arrivée de chacun est **strictement avant** le départ de l'autre :
+
+```
+arrivée1 < départ2   ET   arrivée2 < départ1
+```
+
+| Période 1 | Période 2 | Chevauchement ? | Pourquoi |
+|---|---|---|---|
+| 10 → 14 janvier | 14 → 16 janvier | Non | `14 < 14` est faux |
+| 10 → 14 janvier | 13 → 15 janvier | Oui | `10 < 15` et `13 < 14` |
+| 10 → 20 janvier | 12 → 13 janvier | Oui | `10 < 13` et `12 < 20` |
+| 10 → 12 janvier | 10 → 12 janvier | Oui | `10 < 12` et `10 < 12` |
+
+Avec `<=` au lieu de `<`, le premier cas serait refusé à tort.
 
 ### Q2. Arrivée le jour d'un départ (niveau 1)
 
@@ -117,11 +130,14 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 ### Q3. « Non cumulable » (R10) et « non applicable » (R9) (niveau 2)
 
-À compléter par A.
+- **Non applicable (R9)** : la remise n'existe pas pour ce séjour, elle n'est même pas candidate. Exemple E : une nuit est de haute saison, donc aucune remise de fidélité, quel que soit le nombre de séjours terminés du client.
+- **Non cumulable (R10)** : la remise existe et est calculée, mais elle perd contre une remise plus forte. Exemple C : Faly a droit à 8 % de fidélité, mais la longue durée (10 %) est plus forte. La fidélité est écartée.
+
+Différence : dans C, la remise participe à la comparaison puis perd. Dans E, elle n'y participe pas.
 
 ### Q4. Taxe de 28 000 Ar pour 14 nuits (niveau 2)
 
-À compléter par A.
+La taxe est de 2 000 Ar par adulte et par nuit, comptée sur les **7 premières nuits seulement** (R11) : 2 adultes × 7 nuits × 2 000 = 28 000. Les nuits 8 à 14 ne comptent pas. Les enfants sont exonérés.
 
 ### Q5. 14 et 15 juillet 2027, annulation 13 jours avant (niveau 3)
 
@@ -133,7 +149,16 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 ### Q7. Séquence d'une double réservation, et rôle de `BEGIN IMMEDIATE` (niveau 3)
 
-À compléter par A.
+Sans verrou :
+
+```
+Client 1 : vérifie la disponibilité d'Ylang        → libre
+Client 2 : vérifie la disponibilité d'Ylang        → libre   (rien n'a encore été écrit)
+Client 1 : INSERT de la réservation
+Client 2 : INSERT de la réservation                → deux réservations confirmées sur les mêmes nuits
+```
+
+Avec `BEGIN IMMEDIATE`, le client 1 prend le verrou d'écriture avant de vérifier. Le client 2 ne peut pas démarrer sa propre transaction d'écriture tant que le client 1 n'a pas fait `COMMIT` (il attend ou reçoit une erreur « occupé »). Quand il y arrive, sa vérification voit la réservation du client 1 et refuse. Vérification et insertion forment ainsi une seule étape indivisible. Preuve : `concurrence.php`.
 
 ---
 
@@ -146,7 +171,8 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 ## 7. Ce qui reste à compléter
 
 - [ ] Adresse du dépôt public (en-tête)
-- [ ] Cas limites (au moins 5)
-- [ ] Table de décision de l'annulation
-- [ ] Réponses aux questions Q1 à Q7
-- [ ] Bogue instructif
+- [x] Cas limites (au moins 5) - Niveaux 1 et 3 (A)
+- [ ] Table de décision de l'annulation (A, niveau 3)
+- [x] Réponses aux questions Q1, Q3, Q4, Q7 (A)
+- [ ] Réponses aux questions Q2, Q5, Q6 (B)
+- [ ] Bogue instructif (B)
