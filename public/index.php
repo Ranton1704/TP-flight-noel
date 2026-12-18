@@ -11,6 +11,7 @@ use Bungalows\Disponibilite;
 use Bungalows\Tarif;
 use Bungalows\Devis;
 use Bungalows\Annulation;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -127,7 +128,38 @@ Flight::route('POST /devis', function () {
     }
 });
 
-// POST /reserver : à implémenter par la personne B (ETU004371)
+Flight::route('POST /reserver', function () {
+    $db = Base::ouvrir();
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    // Récupérer le bungalow
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    if (!$bungalow) {
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'erreur', 'texte' => 'Bungalow inconnu'],
+        ]);
+        return;
+    }
+
+    // Créer la réservation avec transaction sécurisée
+    $resultat = Reservation::creer($db, $demande, $bungalow, $jour);
+
+    if ($resultat['succes']) {
+        page([
+            'message' => ['type' => 'ok', 'texte' => "Réservation n°{$resultat['id']} confirmée. Acompte : {$resultat['devis']['acompte']} Ar"],
+        ]);
+    } else {
+        page([
+            'saisie' => $demande,
+            'message' => ['type' => 'erreur', 'texte' => implode(', ', $resultat['erreurs'])],
+        ]);
+    }
+});
 
 Flight::route('POST /annuler/@id', function ($id) {
     $db = Base::ouvrir();
