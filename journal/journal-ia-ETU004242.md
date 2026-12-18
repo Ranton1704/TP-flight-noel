@@ -19,7 +19,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | 18/12 11h10 | Devin (AI assistant) | Implémentation du niveau 1 : validation et disponibilité | Gardée | Aucune modification nécessaire | À vérifier avec les jeux d'essai | 8602cc4 |
-| 1 | 18/12 11h40 | Devin (AI assistant) | Implémentation du niveau 2 : saisons, tarifs, devis | Gardée | Aucune modification nécessaire | À vérifier avec les jeux d'essai | `à compléter` |
+| 1 | 18/12 11h40 | Devin (AI assistant) | Implémentation du niveau 2 : saisons, tarifs, devis | Gardée | Aucune modification nécessaire | À vérifier avec les jeux d'essai | e9f1eb2 |
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
