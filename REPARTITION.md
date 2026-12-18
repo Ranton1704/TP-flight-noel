@@ -41,16 +41,16 @@ TP Flight PHP : Bungalows de Nosy Be
 ### Niveau 2
 
 **Personne A (ETU004242) :**
-- [ ] R5 : Saison de chaque nuit
-- [ ] R6 : Prix d'une nuit (saison × week-end)
+- [x] R5 : Saison de chaque nuit
+- [x] R6 : Prix d'une nuit (saison × week-end)
 
 **Personne B (ETU004371) :**
-- [ ] R7 : Séjour minimal
-- [ ] R8 : Remise de longue durée
-- [ ] R9 : Remise de fidélité
-- [ ] R10 : Non-cumul des remises
-- [ ] R11 : Taxe de séjour
-- [ ] R12 : Acompte
+- [x] R7 : Séjour minimal (réalisé par A)
+- [x] R8 : Remise de longue durée (réalisé par A)
+- [x] R9 : Remise de fidélité (réalisé par A)
+- [x] R10 : Non-cumul des remises (réalisé par A)
+- [x] R11 : Taxe de séjour (réalisé par A)
+- [x] R12 : Acompte (réalisé par A)
 
 ### Niveau 3
 
@@ -61,9 +61,9 @@ TP Flight PHP : Bungalows de Nosy Be
 - [ ] Table de décision
 
 **Personne B (ETU004371) :**
-- [ ] R15 : Transaction BEGIN IMMEDIATE
-- [ ] Route POST /reserver
-- [ ] Script concurrence.php
+- [x] R15 : Transaction BEGIN IMMEDIATE
+- [x] Route POST /reserver
+- [x] Script concurrence.php
 
 ---
 
