@@ -5,7 +5,7 @@
 | Nom et prénom | RAFALIMANANTSOA Ranton'Iony Nathanaël | RAZAFITSALAMA Andry Ajaina |
 | Numéro étudiant | ETU004242 | ETU004371 |
 
-Dépôt public : `À COMPLÉTER (adresse du dépôt)`
+Dépôt public : `https://github.com/Ranton1704/TP-flight-noel`
 
 > Les cases marquées **À VÉRIFIER** ou **À COMPLÉTER** sont à remplir après exécution des essais. Les réponses aux questions sont des bases de travail : chacun les relit, les reformule avec ses mots et vérifie qu'il peut les expliquer en séance.
 
@@ -215,8 +215,8 @@ Avec `BEGIN IMMEDIATE`, le client 1 prend le verrou d'écriture avant de vérifi
 
 ## 7. Ce qui reste à compléter
 
-- [ ] Adresse du dépôt public (en-tête)
+- [x] Adresse du dépôt public (en-tête)
 - [x] Cas limites (au moins 5) - Niveaux 1 et 2
-- [ ] Table de décision de l'annulation (A, niveau 3)
+- [x] Table de décision de l'annulation (A, niveau 3)
 - [x] Réponses aux questions Q1, Q2, Q3, Q4, Q5, Q6, Q7 (A et B)
 - [ ] Bogue instructif (B)
