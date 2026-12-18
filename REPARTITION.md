@@ -21,6 +21,52 @@ TP Flight PHP : Bungalows de Nosy Be
 
 ---
 
+## Détail des tâches
+
+### Niveau 1
+
+**Personne A (ETU004242) :**
+- [ ] R1 : Validation des dates (format AAAA-MM-JJ, arrivée pas dans le passé, départ > arrivée)
+- [ ] R3 : Contrôle de capacité (adultes + enfants/2 arrondi supérieur)
+- [ ] R4 : Durée maximale (30 nuits) et au moins un adulte
+- [ ] Route POST /devis (partie validation)
+
+**Personne B (ETU004371) :**
+- [x] R2 : Condition de chevauchement (arrivée1 < départ2 ET arrivée2 < départ1)
+- [x] R2 : Requête SQL de disponibilité (réservations CONFIRMEE)
+- [x] R2 : Prise en compte des fermetures
+- [ ] Intégration dans POST /devis
+- [ ] Jeux d'essai
+
+### Niveau 2
+
+**Personne A (ETU004242) :**
+- [ ] R5 : Saison de chaque nuit
+- [ ] R6 : Prix d'une nuit (saison × week-end)
+
+**Personne B (ETU004371) :**
+- [ ] R7 : Séjour minimal
+- [ ] R8 : Remise de longue durée
+- [ ] R9 : Remise de fidélité
+- [ ] R10 : Non-cumul des remises
+- [ ] R11 : Taxe de séjour
+- [ ] R12 : Acompte
+
+### Niveau 3
+
+**Personne A (ETU004242) :**
+- [ ] R13 : Pénalité d'annulation
+- [ ] R14 : Haute saison (seuils doublés)
+- [ ] Route POST /annuler/@id
+- [ ] Table de décision
+
+**Personne B (ETU004371) :**
+- [ ] R15 : Transaction BEGIN IMMEDIATE
+- [ ] Route POST /reserver
+- [ ] Script concurrence.php
+
+---
+
 ## Interdépendances
 
 - Au niveau 2, B a besoin du prix des nuits écrit par A : convenez ensemble des noms des méthodes avant de commencer.
@@ -30,15 +76,15 @@ TP Flight PHP : Bungalows de Nosy Be
 
 ## Questions à répondre dans NOTES.md
 
-| Question | Responsable |
-|---|---|
-| Q1 : Condition unique de chevauchement | A |
-| Q2 : Arrivée le jour d'un départ | B |
-| Q3 : « Non cumulable » et « non applicable » | A |
-| Q4 : Taxe de 28 000 Ar pour 14 nuits | A |
-| Q5 : 14 et 15 juillet 2027 | B |
-| Q6 : Pourquoi ne pas supprimer (DELETE) | B |
-| Q7 : Séquence de la double réservation | A |
+| Question | Responsable | Statut |
+|---|---|---|
+| Q1 : Condition unique de chevauchement | A | [ ] |
+| Q2 : Arrivée le jour d'un départ | B | [ ] |
+| Q3 : « Non cumulable » et « non applicable » | A | [ ] |
+| Q4 : Taxe de 28 000 Ar pour 14 nuits | A | [ ] |
+| Q5 : 14 et 15 juillet 2027 | B | [ ] |
+| Q6 : Pourquoi ne pas supprimer (DELETE) | B | [ ] |
+| Q7 : Séquence de la double réservation | A | [ ] |
 
 ---
 

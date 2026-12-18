@@ -89,10 +89,10 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 | N° | Exigence | Cas | Décision | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
+| 1 | R2 | Ylang 16 → 18 janvier 2027 (arrivée le jour du départ de Rasoa) | Accepté | Condition `arrivée1 < depart2` ET `arrivee2 < depart1` |
+| 2 | R2 | Ylang 14 → 16 janvier 2027 (arrivée le jour du départ de Rasoa) | Accepté | Pas de nuit commune |
+| 3 | R2 | Réservation annulée | Accepté | Filtre sur statut 'CONFIRMEE' |
+| 4 | R2 | Fermeture Vanille 1er → 8 mars | 27 fév → 1er mars accepté, 2 → 4 mars refusé | Mêmes bornes que réservations |
 | 5 | | | | |
 
 ---
@@ -113,7 +113,9 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 ### Q2. Arrivée le jour d'un départ (niveau 1)
 
-À compléter par B.
+Le jour du départ n'est pas une nuit : le client qui part le 14 libère le bungalow le matin, et un autre client peut arriver l'après-midi du même jour. Aucune nuit n'est partagée. Refuser cette arrivée laisserait le bungalow vide une nuit, donc un revenu perdu pour la gérante.
+
+Exemple de la vie réelle : dans un hôtel, un départ à 10h et une arrivée à 14h le même jour sont possibles. Dans les données : Rakoto part d'Ylang le 14 janvier, Rasoa y arrive le 14 janvier.
 
 ### Q3. « Non cumulable » (R10) et « non applicable » (R9) (niveau 2)
 
