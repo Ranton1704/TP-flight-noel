@@ -94,6 +94,9 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 | 3 | R2 | Réservation annulée | Ne bloque plus : filtre sur le statut `CONFIRMEE` | Essai Ylang 13 → 15 janvier |
 | 4 | R3 | Vanille, 2 adultes + 5 enfants | 2 + ⌈5/2⌉ = 5 places pour 4 : refus. Arrondi supérieur sur les enfants | Essai de l'énoncé |
 | 5 | R6 | Vanille, vendredi 5 février 2027 | 216 000 Ar : calcul en entiers, pas de `float` | Essai de l'énoncé |
+| 6 | R7 | Ylang 14 → 16 janvier 2027 (2 nuits) | Refus : séjour trop court (3 nuits minimum haute saison) | Essai de l'énoncé |
+| 7 | R8 | Vanille 10 → 16 février 2027 (6 nuits) | Remise longue durée 10% | Essai de l'énoncé |
+| 8 | R11 | 14 nuits, 2 adultes | Taxe 28 000 Ar (2 × 7 × 2000, nuits 8-14 non comptées) | Essai de l'énoncé |
 
 ---
 
@@ -143,11 +146,17 @@ La taxe est de 2 000 Ar par adulte et par nuit, comptée sur les **7 premières 
 
 ### Q5. 14 et 15 juillet 2027, annulation 13 jours avant (niveau 3)
 
-À compléter par B.
+14 et 15 juillet 2027 sont en haute saison (15 juillet → 15 septembre). En haute saison, les seuils de pénalité sont doublés (R14) : 10 jours au lieu de 5, et 20 jours au lieu de 10. Une annulation 13 jours avant tombe dans la tranche 10-20 jours, donc pénalité de 50% (au lieu de 25% en basse saison). Le client perd la moitié du net.
 
 ### Q6. Pourquoi ne pas supprimer la ligne (`DELETE`) (niveau 3)
 
-À compléter par B.
+On ne supprime pas la ligne car on doit garder l'historique des réservations pour :
+- Compter les séjours terminés pour la remise de fidélité (R9)
+- Avoir une trace comptable des transactions
+- Permettre l'annulation puis la recréation (une réservation annulée ne bloque plus le bungalow)
+- Vérifier l'historique en cas de litige
+
+L'annulation est une suppression logique (statut `ANNULEE`) et non physique.
 
 ### Q7. Séquence d'une double réservation, et rôle de `BEGIN IMMEDIATE` (niveau 3)
 
@@ -173,8 +182,7 @@ Avec `BEGIN IMMEDIATE`, le client 1 prend le verrou d'écriture avant de vérifi
 ## 7. Ce qui reste à compléter
 
 - [ ] Adresse du dépôt public (en-tête)
-- [x] Cas limites (au moins 5) - Niveaux 1 et 3 (A)
+- [x] Cas limites (au moins 5) - Niveaux 1 et 2
 - [ ] Table de décision de l'annulation (A, niveau 3)
-- [x] Réponses aux questions Q1, Q3, Q4, Q7 (A)
-- [ ] Réponses aux questions Q2, Q5, Q6 (B)
+- [x] Réponses aux questions Q1, Q2, Q3, Q4, Q5, Q6, Q7 (A et B)
 - [ ] Bogue instructif (B)
