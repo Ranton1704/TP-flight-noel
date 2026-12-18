@@ -94,6 +94,10 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 | 3 | R2 | Réservation annulée | Ne bloque plus : filtre sur le statut `CONFIRMEE` | Essai Ylang 13 → 15 janvier |
 | 4 | R3 | Vanille, 2 adultes + 5 enfants | 2 + ⌈5/2⌉ = 5 places pour 4 : refus. Arrondi supérieur sur les enfants | Essai de l'énoncé |
 | 5 | R6 | Vanille, vendredi 5 février 2027 | 216 000 Ar : calcul en entiers, pas de `float` | Essai de l'énoncé |
+| 6 | R14 | Annulation 13 jours avant, arrivée le 14 juillet puis le 15 juillet 2027 | 30 % (saison moyenne) puis 70 % (haute saison, seuils doublés) | Essai de l'énoncé |
+| 7 | R13 | Annulation d'une réservation inconnue | Refus : réservation inconnue | Essai avec ID inexistant |
+| 8 | R13 | Annulation d'une réservation déjà annulée | Refus : déjà annulée | Essai de réannulation |
+| 9 | R13 | Annulation après le départ | Refus : séjour terminé | Essai avec date d'annulation >= départ |
 | 6 | R7 | Ylang 14 → 16 janvier 2027 (2 nuits) | Refus : séjour trop court (3 nuits minimum haute saison) | Essai de l'énoncé |
 | 7 | R8 | Vanille 10 → 16 février 2027 (6 nuits) | Remise longue durée 10% | Essai de l'énoncé |
 | 8 | R11 | 14 nuits, 2 adultes | Taxe 28 000 Ar (2 × 7 × 2000, nuits 8-14 non comptées) | Essai de l'énoncé |
@@ -102,7 +106,37 @@ POST /annuler   : charger la réservation → refus éventuels → Annulation �
 
 ## 4. Table de décision de l'annulation (R13, R14)
 
-À compléter au niveau 3.
+Pénalité = pourcentage × **net**, arrondie à l'ariary le plus proche (0,5 vers le haut) : `intdiv(net * pct + 50, 100)`.
+Remboursement = `max(0, versé − pénalité)`. Reste dû = `max(0, pénalité − versé)`.
+La saison est celle de la **nuit d'arrivée** seulement (R14).
+
+| Palier | Jours avant l'arrivée, hors haute saison | Jours avant l'arrivée, haute saison | Pénalité |
+|---|---|---|---|
+| 1 | 14 ou plus | 28 ou plus | 0 % |
+| 2 | 7 à 13 | 14 à 27 | 30 % |
+| 3 | 2 à 6 | 4 à 13 | 70 % |
+| 4 | 0 ou 1, ou arrivée dépassée | 0 à 3, ou arrivée dépassée | 100 % |
+
+Refus d'annulation : réservation inconnue ; déjà annulée ; date d'annulation égale ou postérieure au départ (séjour terminé).
+
+### 4.1 Cas de test déduits de la table
+
+Réservation de Rakoto (Ylang, 10 → 14 janvier 2027, net 456 000, versé 137 000, arrivée hors haute saison) :
+
+| Date d'annulation | Jours avant | Palier | Pénalité | Remboursement | Reste dû | Résultat obtenu |
+|---|---|---|---|---|---|---|
+| 27 décembre 2026 | 14 | 1 | 0 | 137 000 | 0 | **À COMPLÉTER** |
+| 3 janvier 2027 | 7 | 2 | 136 800 | 200 | 0 | **À COMPLÉTER** |
+| 5 janvier 2027 | 5 | 3 | 319 200 | 0 | 182 200 | **À COMPLÉTER** |
+
+Réservation Vanille 10 → 15 août 2027 (net 1 458 000, versé 438 000, arrivée en haute saison) :
+
+| Date d'annulation | Jours avant | Palier | Pénalité | Remboursement | Reste dû | Résultat obtenu |
+|---|---|---|---|---|---|---|
+| 13 juillet 2027 | 28 | 1 | 0 | 438 000 | 0 | **À COMPLÉTER** |
+| 28 juillet 2027 | 13 | 3 | 1 020 600 | 0 | 582 600 | **À COMPLÉTER** |
+| 6 août 2027 | 4 | 3 | 1 020 600 | 0 | 582 600 | **À COMPLÉTER** |
+| 7 août 2027 | 3 | 4 | 1 458 000 | 0 | 1 020 000 | **À COMPLÉTER** |
 
 ---
 

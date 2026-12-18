@@ -28,6 +28,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 | 18/12 11h50 | 2 | Séjour minimal (R7) | e9f1eb2 | 14→16 juillet : refus (3 nuits min) | |
 | 9 | 18/12 11h55 | 2 | Remises, taxe, acompte (R8 à R12) | e9f1eb2 | Exemple B : acompte 360 000 Ar | |
 | 10 | 18/12 12h00 | 2 | Intégration devis dans POST /devis | e9f1eb2 | Tous les essais de l'énoncé | |
+| 11 | 18/12 12h10 | 3 | Table de décision de l'annulation (R13, R14) | `à compléter` | Table remplie dans NOTES.md | |
+| 12 | 18/12 12h15 | 3 | Calcul de la pénalité (classe Annulation) | `à compléter` | Réservation Rakoto : 3 essais hors haute saison | |
+| 13 | 18/12 12h20 | 3 | Route POST /annuler/@id | `à compléter` | Refus clairs affichés | |
+| 14 | 18/12 12h25 | 3 | Jeux d'essai d'annulation | `à compléter` | 7 essais de l'énoncé | |
+| 15 | 18/12 12h30 | 3 | Cas limites niveau 3 dans NOTES.md | `à compléter` | Cas 6-9 ajoutés | |
 
 ## Relectures croisées
 
