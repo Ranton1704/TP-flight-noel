@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAZAFITSALAMA Andry Ajaina
 **Numéro étudiant :** ETU004371
-**Binôme avec :** RAKOTO Andrianina (ETU004242)
+**Binôme avec :** RAFALIMANANTSOA Ranton'Iony Nathanaël (ETU004242)
 
 ## Règle
 

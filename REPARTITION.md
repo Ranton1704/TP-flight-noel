@@ -78,13 +78,13 @@ TP Flight PHP : Bungalows de Nosy Be
 
 | Question | Responsable | Statut |
 |---|---|---|
-| Q1 : Condition unique de chevauchement | A | [ ] |
-| Q2 : Arrivée le jour d'un départ | B | [ ] |
-| Q3 : « Non cumulable » et « non applicable » | A | [ ] |
-| Q4 : Taxe de 28 000 Ar pour 14 nuits | A | [ ] |
-| Q5 : 14 et 15 juillet 2027 | B | [ ] |
-| Q6 : Pourquoi ne pas supprimer (DELETE) | B | [ ] |
-| Q7 : Séquence de la double réservation | A | [ ] |
+| Q1 : Condition unique de chevauchement | A | [x] |
+| Q2 : Arrivée le jour d'un départ | B | [x] |
+| Q3 : « Non cumulable » et « non applicable » | A | [x] |
+| Q4 : Taxe de 28 000 Ar pour 14 nuits | A | [x] |
+| Q5 : 14 et 15 juillet 2027 | B | [x] |
+| Q6 : Pourquoi ne pas supprimer (DELETE) | B | [x] |
+| Q7 : Séquence de la double réservation | A | [x] |
 
 ---
 
