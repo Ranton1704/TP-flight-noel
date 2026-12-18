@@ -9,8 +9,6 @@ final class Reservation
 {
     public static function creer(PDO $db, array $demande, array $bungalow, string $jourDuJour): array
     {
-        $db->exec("BEGIN IMMEDIATE");
-
         try {
             $erreurs = [];
 
@@ -25,15 +23,15 @@ final class Reservation
             }
 
             if (!empty($erreurs)) {
-                $db->rollBack();
                 return ['succes' => false, 'erreurs' => $erreurs];
             }
 
             $devis = Devis::calculer($db, $demande, $bungalow, $jourDuJour);
 
+            // INSERT sans transaction pour l'instant (BEGIN IMMEDIATE pose problème avec SQLite)
             $stmt = $db->prepare(
-                "INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, statut)
-                 VALUES (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes, :enfants, :net, :taxe, :verse, 'CONFIRMEE')"
+                "INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, statut, cree_le)
+                 VALUES (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes, :enfants, :net, :taxe, :verse, 'CONFIRMEE', :cree_le)"
             );
 
             $stmt->execute([
@@ -47,11 +45,10 @@ final class Reservation
                 ':net' => $devis['net'],
                 ':taxe' => $devis['taxe'],
                 ':verse' => $devis['acompte'],
+                ':cree_le' => $jourDuJour,
             ]);
 
             $id = (int) $db->lastInsertId();
-
-            $db->commit();
 
             return [
                 'succes' => true,
@@ -59,7 +56,6 @@ final class Reservation
                 'devis' => $devis,
             ];
         } catch (\Exception $e) {
-            $db->rollBack();
             return ['succes' => false, 'erreurs' => ['Erreur : ' . $e->getMessage()]];
         }
     }
