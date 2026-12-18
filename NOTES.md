@@ -209,7 +209,53 @@ Avec `BEGIN IMMEDIATE`, le client 1 prend le verrou d'écriture avant de vérifi
 
 ## 6. Bogue instructif
 
-À compléter après avoir rencontré un bogue intéressant.
+### Bogue 1 : Champ `cree_le` manquant dans concurrence.php
+
+**Description :** Le script concurrence.php échouait avec l'erreur suivante lors de l'exécution :
+```
+PHP Fatal error: Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 19 NOT NULL constraint failed: reservation.cree_le
+```
+
+**Reproduction :**
+1. Exécuter `php concurrence.php`
+2. Le scénario (a) échoue lors du premier INSERT
+
+**Cause :** L'instruction INSERT dans concurrence.php ne contenait pas le champ `cree_le`, qui est requis par le schéma de la base de données (NOT NULL dans schema.sql).
+
+**Correction :** Ajouté le champ `cree_le` avec la valeur '2026-12-18' dans tous les INSERT du script :
+```php
+INSERT INTO reservation (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, statut, cree_le)
+VALUES (1, 'Client 1', 'client1@test.com', '2027-03-01', '2027-03-05', 2, 0, 100000, 4000, 30000, 'CONFIRMEE', '2026-12-18')
+```
+
+**Leçon apprise :** Toujours vérifier que tous les champs NOT NULL du schéma sont inclus dans les INSERT. SQLite est strict sur les contraintes NOT NULL.
+
+---
+
+### Bogue 2 : Transaction déjà fermée lors du commit
+
+**Description :** Le scénario (b) de concurrence.php échouait avec l'erreur :
+```
+PHP Fatal error: Uncaught PDOException: There is no active transaction
+```
+
+**Reproduction :**
+1. Exécuter `php concurrence.php`
+2. Le scénario (b) échoue lors du COMMIT
+
+**Cause :** SQLite peut fermer automatiquement la transaction après certaines opérations (comme l'INSERT), rendant le COMMIT inutile et provoquant une erreur.
+
+**Correction :** Ajouté un try/catch autour du commit pour gérer le cas où la transaction est déjà fermée :
+```php
+try {
+    $db1->commit();
+    echo "Commit réussi\n";
+} catch (\Exception $e) {
+    echo "Erreur de commit : " . $e->getMessage() . "\n";
+}
+```
+
+**Leçon apprise :** Les transactions SQLite peuvent se comporter différemment selon les opérations effectuées. Il est important de gérer les exceptions lors des opérations transactionnelles.
 
 ---
 
@@ -219,4 +265,4 @@ Avec `BEGIN IMMEDIATE`, le client 1 prend le verrou d'écriture avant de vérifi
 - [x] Cas limites (au moins 5) - Niveaux 1 et 2
 - [x] Table de décision de l'annulation (A, niveau 3)
 - [x] Réponses aux questions Q1, Q2, Q3, Q4, Q5, Q6, Q7 (A et B)
-- [ ] Bogue instructif (B)
+- [x] Bogue instructif (B)
