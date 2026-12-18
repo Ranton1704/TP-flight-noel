@@ -2,7 +2,7 @@
 
 | | Personne A | Personne B |
 |---|---|---|
-| Nom et prénom | RAKOTO Andrianina | RASOA Miora |
+| Nom et prénom | RAFALIMANANTSOA Ranton'Iony Nathanaël | RASOA Miora |
 | Numéro étudiant | ETU004242 | ETU004371 |
 
 Dépôt public : `À COMPLÉTER (adresse du dépôt)`

@@ -4,7 +4,7 @@ TP Flight PHP : Bungalows de Nosy Be
 
 | | Personne A | Personne B |
 |---|---|---|
-| Nom et prénom | RAKOTO Andrianina | RASOA Miora |
+| Nom et prénom | RAFALIMANANTSOA Ranton'Iony Nathanaël | RASOA Miora |
 | Numéro étudiant | ETU004242 | ETU004371 |
 | Journal de bord | `journal/journal-ETU004242.md` | `journal/journal-ETU004371.md` |
 | Journal IA | `journal/journal-ia-ETU004242.md` | `journal/journal-ia-ETU004371.md` |
