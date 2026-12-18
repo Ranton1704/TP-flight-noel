@@ -2,7 +2,7 @@
 
 | | Personne A | Personne B |
 |---|---|---|
-| Nom et prénom | RAKOTO Andrianina | RAZAFITSALAMA Andry Ajaina |
+| Nom et prénom | RAFALIMANANTSOA Ranton'Iony Nathanaël | RAZAFITSALAMA Andry Ajaina |
 | Numéro étudiant | ETU004242 | ETU004371 |
 
 Dépôt public : `À COMPLÉTER (adresse du dépôt)`
